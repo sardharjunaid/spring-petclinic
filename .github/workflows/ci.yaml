@@ -5,6 +5,9 @@ on:
         branches:
             - main
     workflow_dispatch:
+permissions:
+    contents: read
+    checks: write
 jobs:
     manual:
         runs-on: ubuntu-latest
@@ -19,7 +22,7 @@ jobs:
             - name: build package
               run: mvn '${{ vars.GOAL }}'
             - name: publish test results
-              uses: EnricoMi/publish-unit-test-result-action@v2
+              uses: EnricoMi/publish-unit-test-results-action@v2
               with:
                 files: |
                   **/target/surefire-reports/*.xml
