@@ -12,13 +12,17 @@ permissions:
 jobs:
     manual:
         runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                java: [21, 25]
         steps:
             - name: checkout the code
               uses: actions/checkout@v4
             - uses: actions/setup-java@v5
               with:
                 distribution: 'temurin' # See 'Supported distributions' for available options
-                java-version: '25'
+                java-version: ${{ matrix.java }}
                 cache: maven
             - run: java --version
             - name: build package
@@ -31,6 +35,6 @@ jobs:
             - name: uploading packaged jar files
               uses: actions/upload-artifact@v4
               with:
-                name: spring-peclinic-jar
+                name: spring-peclinic-${{ matrix.java }}.jar
                 path: '**/target/*.jar'
             
