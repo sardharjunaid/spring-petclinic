@@ -18,6 +18,7 @@ jobs:
               with:
                 distribution: 'temurin' # See 'Supported distributions' for available options
                 java-version: '25'
+                cache: maven
             - run: java --version
             - name: build package
               run: mvn '${{ vars.GOAL }}'
